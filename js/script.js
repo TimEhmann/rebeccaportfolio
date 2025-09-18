@@ -52,12 +52,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Make the toast draggable after its animation finishes
             toast.addEventListener('animationend', () => {
-                // Set final position based on transform
+                // Get the final transform values from the animation
                 const computedStyle = window.getComputedStyle(toast);
-                const matrix = new DOMMatrix(computedStyle.transform);
-                toast.style.left = `${toast.offsetLeft + matrix.m41}px`;
-                toast.style.top = `${toast.offsetTop + matrix.m42}px`;
-                toast.style.transform = 'none'; // Reset transform to use top/left for dragging
+                const transformMatrix = new DOMMatrix(computedStyle.transform);
+                
+                // Convert the transform to absolute positioning
+                const rect = toast.getBoundingClientRect();
+                const containerRect = toastContainer.getBoundingClientRect();
+                
+                // Calculate absolute position relative to the container
+                const absoluteLeft = rect.left - containerRect.left;
+                const absoluteTop = rect.top - containerRect.top;
+                
+                // Clear animation and set final position
+                toast.style.animation = 'none';
+                toast.classList.remove(`fly-${(index % 6) + 1}`);
+                toast.style.transform = 'none';
+                toast.style.left = `${absoluteLeft}px`;
+                toast.style.top = `${absoluteTop}px`;
+                toast.style.bottom = 'auto'; // Remove bottom positioning
+                
+                // Ensure visibility and layering
+                toast.style.opacity = '1';
+                toast.style.zIndex = '25';
 
                 makeDraggable(toast);
             });

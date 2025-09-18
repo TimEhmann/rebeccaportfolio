@@ -123,7 +123,7 @@ main {
 }
 
 #paper-bag.opened {
-    transform: translateY(calc(50vh - 100%)) scale(0.9);
+    transform: translateY(calc(40vh - 50%)) scale(0.7);
 }
 
 #toast-container {
@@ -142,13 +142,13 @@ main {
     background-repeat: no-repeat;
     background-position: center;
     position: absolute;
-    bottom: 5%; /* Start from inside the bag's final position */
+    bottom: 28%; /* Start from a lower position */
     left: 50%;
     transform: translate(-50%, 0) scale(0);
     cursor: grab;
     opacity: 0;
     pointer-events: auto; /* Toasts themselves are interactive */
-    z-index: 20;
+    z-index: 5; /* Behind the bag initially */
     transition: box-shadow 0.2s ease;
 }
 
@@ -168,34 +168,34 @@ main {
 
 
 @keyframes fly-out-1 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(-25vw, -30vh) scale(1) rotate(-15deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(-25vw, -30vh) scale(1); opacity: 1; z-index: 25; }
 }
 @keyframes fly-out-2 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(20vw, -35vh) scale(1) rotate(10deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(20vw, -35vh) scale(1); opacity: 1; z-index: 25; }
 }
 @keyframes fly-out-3 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(-10vw, -50vh) scale(1) rotate(5deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(-10vw, -50vh) scale(1); opacity: 1; z-index: 25; }
 }
 @keyframes fly-out-4 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(30vw, -5vh) scale(1) rotate(20deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(30vw, -5vh) scale(1); opacity: 1; z-index: 25; }
 }
 @keyframes fly-out-5 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(-35vw, -5vh) scale(1) rotate(-25deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(-35vw, -5vh) scale(1); opacity: 1; z-index: 25; }
 }
 @keyframes fly-out-6 {
-  0% { transform: translate(-50%, 0) scale(0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(5vw, -15vh) scale(1) rotate(-5deg); opacity: 1; }
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; z-index: 5; }
+  30% { transform: translate(-50%, -25vh) scale(0.8); opacity: 1; z-index: 25; }
+  100% { transform: translate(5vw, -15vh) scale(1); opacity: 1; z-index: 25; }
 }
 
 /* --- Work Page Styles --- */
@@ -213,8 +213,8 @@ main {
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    max-width: 800px;
+    gap: 4rem;
+    max-width: 1400px;
 }
 
 .menu-item {
@@ -226,11 +226,11 @@ main {
 .menu-card {
     background-color: var(--light-purple);
     border-radius: 15px;
-    height: 200px;
+    height: 220px;
     display: flex;
     justify-content: flex-start;
     align-items: flex-end;
-    padding: 1.5rem;
+    padding: 2.5rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -241,11 +241,12 @@ main {
 
 .menu-item img {
     position: absolute;
-    width: 60%;
-    top: -20%;
-    right: -10%;
+    width: 55%;
+    top: -25%;
+    right: -15%;
     transition: transform 0.4s ease;
     filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    z-index: 10;
 }
 
 .menu-item:hover img {
@@ -253,7 +254,7 @@ main {
 }
 
 .menu-item h2 {
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 500;
 }
 
@@ -263,7 +264,7 @@ main {
 }
 
 .id-card {
-    width: 800px;
+    width: 700px;
     max-width: 90vw;
     background: white;
     border-radius: 20px;
@@ -294,12 +295,43 @@ main {
     background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM6 53c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23E6E0F8' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
 }
 
+.id-photo {
+    perspective: 1000px;
+}
+
 .id-photo img {
     width: 200px;
     height: 260px;
     object-fit: cover;
     border-radius: 10px;
     filter: grayscale(100%);
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.id-card:hover .id-photo img {
+    transform: rotateY(180deg);
+}
+
+.id-photo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 260px;
+    background-image: url('../images/rebecca-art.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    transform: rotateY(-180deg);
+    backface-visibility: hidden;
+    transition: transform 0.6s ease;
+}
+
+.id-card:hover .id-photo::after {
+    transform: rotateY(0deg);
 }
 
 .id-details {
@@ -307,31 +339,39 @@ main {
 }
 
 .id-name {
-    margin-bottom: 2rem;
+    margin-bottom: 1.0rem;
+    border-bottom: 2px dashed #ddd;
 }
 
 .id-name p {
-    font-size: 2.5rem;
+    font-size: 2.0rem;
     font-weight: 700;
     line-height: 1.1;
 }
 
 .id-field {
-    border-bottom: 2px dashed #ddd;
-    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
     padding-bottom: 0.5rem;
+}
+
+.id-field:not(:last-child):not(.no-border) {
+    margin-bottom: 1.0rem;
+    border-bottom: 2px dashed #ddd;
 }
 
 .id-field label {
     font-size: 0.8rem;
     color: #888;
-    display: block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0;
 }
 
 .id-field span {
     font-size: 1.1rem;
     font-weight: 500;
+    text-align: right;
 }
 
 .id-field .signature {
