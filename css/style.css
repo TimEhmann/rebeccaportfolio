@@ -1,5 +1,5 @@
 /* --- Global Styles & Fonts --- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Carattere&family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap');
 /* Import for signature on about page is in about.html head */
 
 :root {
@@ -15,7 +15,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Nunito Sans', sans-serif;
     background-color: var(--background-color);
     color: var(--dark-text);
     overflow-x: hidden; /* Prevent horizontal scroll during animations */
@@ -222,64 +222,127 @@ main {
 }
 
 /* --- Work Page Styles --- */
+#work-main {
+    justify-content: flex-start; /* Align content to the top */
+    padding-top: 5rem;
+    align-items: flex-start;
+}
+
 #work-main h1 {
-    font-size: 4rem;
-    font-family: serif;
+    font-size: clamp(2.5rem, 8vw, 6rem); /* Responsive font size */
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: left;
+    color: #333;
+    padding-left: 10%;
+}
+
+/* Fancy letters in the title */
+#work-main h1 .fancy-o { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
     font-weight: normal;
-    margin-bottom: 3rem;
-    text-align: center;
 }
-#work-main h1 .fancy {
-    font-family: 'Times New Roman', Times, serif; /* Or a more specific fancy font */
+#work-main h1 .fancy-y { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal;
+    font-size: 1.1em;
+    font-weight: normal;
+}
+#work-main h1 .fancy-u { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
 }
 
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4rem;
-    max-width: 1400px;
-}
-
-.menu-item {
+/* The main container that acts as our positioning "universe" */
+.menu-layout-container {
     position: relative;
-    text-decoration: none;
-    color: var(--dark-text);
+    width: 80%;
+    height: 70vh; /* Adjust height of the entire layout area */
+    margin: 0 auto;
 }
 
-.menu-card {
-    background-color: var(--light-purple);
-    border-radius: 15px;
-    height: 220px;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    padding: 2.5rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.menu-item:hover .menu-card {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-}
-
-.menu-item img {
+/* General styles for all visual elements */
+.menu-image, .menu-scribble, .menu-label {
     position: absolute;
-    width: 55%;
-    top: -25%;
-    right: -15%;
-    transition: transform 0.4s ease;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
-    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Make them "see-through" to clicks */
 }
 
-.menu-item:hover img {
-    transform: rotate(10deg) scale(1.1);
+/* Layering order */
+.menu-scribble { z-index: 1; }
+.menu-image    { z-index: 2; }
+.menu-label    { z-index: 3; }
+
+.menu-label {
+    font-size: clamp(3.0rem, 2.2vw, 3.0rem);
+    font-weight: 300;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-align: left;
 }
 
-.menu-item h2 {
-    font-size: 2.5rem;
-    font-weight: 500;
+/* The invisible clickable/hoverable area */
+.menu-hitbox {
+    position: absolute;
+    z-index: 4; /* On top of everything */
+    cursor: pointer;
+    /* UNCOMMENT THE LINE BELOW TO SEE THE HITBOXES WHILE YOU ADJUST THEM */
+    background-color: rgba(255, 0, 0, 0.2);
 }
+
+/* --- Hover Animations --- */
+/* When we hover the hitbox, we animate its siblings */
+#hitbox-motion:hover ~ #image-motion { transform: rotate(-8deg) scale(1.05); }
+#hitbox-3d:hover ~ #image-3d { transform: rotate(8deg) scale(1.05); }
+#hitbox-uxui:hover ~ #image-uxui { transform: rotate(-5deg) scale(1.05) translateY(-5px); }
+#hitbox-graphic:hover ~ #image-graphic { transform: rotate(5deg) scale(1.05) translateY(-5px); }
+
+/* Animate scribbles slightly differently for a dynamic feel */
+#hitbox-motion:hover ~ #scribble-motion,
+#hitbox-3d:hover ~ #scribble-3d,
+#hitbox-uxui:hover ~ #scribble-uxui,
+#hitbox-graphic:hover ~ #scribble-graphic {
+    transform: scale(1.02);
+}
+
+/*
+=====================================================================
+    THE CONTROL PANEL - ADJUST EVERYTHING HERE
+=====================================================================
+- 'top' / 'left': Position from the top-left corner of the container.
+- 'width' / 'height': Size of the element.
+- Use percentages (%) to keep things responsive.
+*/
+
+/* --- 1. Motion Design (Cookie) --- */
+#hitbox-motion   { top: 0%;  left: 25%; width: 38%;  height: 50%; }
+#image-motion    { top: 0%; left: 25%; width: 20%; }
+#scribble-motion { top: 5%;  left: 27%; width: 27%; }
+#label-motion    { top: 25%; left: 47%; }
+
+/* --- 2. 3D Design (Croissant) --- */
+#hitbox-3d   { top: 35%; left: 0%;  width: 25%;  height: 60%; }
+#image-3d    { top: 55%; left: 3%; width: 20%; }
+#scribble-3d { top: 45%; left: 0%;  width: 25%; }
+#label-3d    { top: 35%; left: 1%; }
+
+/* --- 3. UX/UI Design (Muffin) --- */
+#hitbox-uxui   { top: -10%; left: 71%;  width: 26%; height: 65%; }
+#image-uxui    { top: 14%; left: 73%; width: 20%; }
+#scribble-uxui { top: 2%; left: 72%;  width: 22.5%; }
+#label-uxui    { top: -10%; left: 71%; }
+
+/* --- 4. Graphic Design (Toast) --- */
+#hitbox-graphic   { top: 55%; left: 46%; width: 39%; height: 46%; }
+#image-graphic    { top: 58%; left: 48%; width: 18%; }
+#scribble-graphic { top: 58%; left: 46%; width: 28.5%; }
+#label-graphic    { top: 68%; left: 71%; }
+
 
 /* --- About Page Styles --- */
 #about-main {
@@ -371,6 +434,7 @@ main {
     font-size: 2.0rem;
     font-weight: 700;
     line-height: 1.1;
+    font-family: 'Nunito Sans', sans-serif;
 }
 
 .id-field {
@@ -396,10 +460,11 @@ main {
     font-size: 1.1rem;
     font-weight: 500;
     text-align: right;
+    font-family: 'Nunito Sans', sans-serif;
 }
 
 .id-field .signature {
-    font-family: 'Caveat', cursive;
+    font-family: 'Carattere', cursive;
     font-size: 2.5rem;
 }
 

@@ -9,7 +9,6 @@
 <body>
     <header>
         <a href="index.html" class="logo">
-            <!-- Using the toast logo for this page -->
             <img src="images/logo.png" alt="RFP Logo">
         </a>
         <nav>
@@ -19,32 +18,34 @@
     </header>
 
     <main id="work-main">
-        <h1>TODAYS MENU</h1>
-        <div class="menu-grid">
-            <a href="#" class="menu-item">
-                <img src="images/work/cookie.png" alt="Chocolate Chip Cookie">
-                <div class="menu-card">
-                    <h2>3d design</h2>
-                </div>
-            </a>
-            <a href="#" class="menu-item">
-                <img src="images/work/croissant.png" alt="Croissant">
-                <div class="menu-card">
-                    <h2>motion</h2>
-                </div>
-            </a>
-            <a href="#" class="menu-item">
-                <img src="images/work/toastbrot.png" alt="Toastbrot">
-                <div class="menu-card">
-                    <h2>ux/ui</h2>
-                </div>
-            </a>
-            <a href="#" class="menu-item">
-                <img src="images/work/muffin.png" alt="Muffin">
-                <div class="menu-card">
-                    <h2>graphic design</h2>
-                </div>
-            </a>
+        <h1>T<span class="fancy-o">O</span>DA<span class="fancy-y">Y</span>S MEN<span class="fancy-u">U</span></h1>
+        
+        <div class="menu-layout-container">
+
+            <!-- Item 1: 3D Design (Croissant) -->
+            <a href="#" class="menu-hitbox" id="hitbox-3d"></a>
+            <img src="images/work/croissant.png" alt="Croissant" class="menu-image" id="image-3d">
+            <img src="images/work/croissantscribble.png" alt="" class="menu-scribble" id="scribble-3d">
+            <span class="menu-label" id="label-3d">3D DESIGN</span>
+
+            <!-- Item 2: Motion Design (Cookie) -->
+            <a href="#" class="menu-hitbox" id="hitbox-motion"></a>
+            <img src="images/work/cookie.png" alt="Cookie" class="menu-image" id="image-motion">
+            <img src="images/work/cookiescribble.png" alt="" class="menu-scribble" id="scribble-motion">
+            <span class="menu-label" id="label-motion">MOTION<br>DESIGN</span>
+            
+            <!-- Item 3: UX/UI Design (Muffin) -->
+            <a href="#" class="menu-hitbox" id="hitbox-uxui"></a>
+            <img src="images/work/muffin.png" alt="Muffin" class="menu-image" id="image-uxui">
+            <img src="images/work/muffinscribble.png" alt="" class="menu-scribble" id="scribble-uxui">
+            <span class="menu-label" id="label-uxui">UX/UI<br>DESIGN</span>
+
+            <!-- Item 4: Graphic Design (Toast) -->
+            <a href="#" class="menu-hitbox" id="hitbox-graphic"></a>
+            <img src="images/work/toastbrot.png" alt="Toast" class="menu-image" id="image-graphic">
+            <img src="images/work/toastscribble.png" alt="" class="menu-scribble" id="scribble-graphic">
+            <span class="menu-label" id="label-graphic">GRAFIK<br>DESIGN</span>
+
         </div>
     </main>
 </body>
