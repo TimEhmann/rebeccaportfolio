@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const paperBag = document.getElementById('paper-bag');
     const speechBubble = document.querySelector('.speech-bubble');
     const toastContainer = document.getElementById('toast-container');
+    const rebeccaWalker = document.getElementById('rebecca-walker');
     let isBagOpen = false;
 
     // --- Data for our toasts ---
@@ -13,6 +14,36 @@ document.addEventListener('DOMContentLoaded', () => {
         'images/toasts/toast_recuerdame.svg',
         'images/toasts/toast_sewingbox.svg',
     ];
+
+    if (rebeccaWalker) {
+        // 1. Start the "walk in" animation
+        rebeccaWalker.classList.add('walk-in');
+        rebeccaWalker.style.opacity = 1; // Make it visible for the animation
+
+        rebeccaWalker.addEventListener('animationend', function walkInEnd() {
+            // This listener triggers after both walk-in and walk-out.
+            // We check which animation just finished.
+            if (rebeccaWalker.classList.contains('walk-in')) {
+                // 2. Character has arrived. Drop the bag.
+                paperBag.classList.remove('hidden');
+                paperBag.style.transition = 'opacity 0.5s, transform 0.5s';
+
+                // 3. Start the "walk out" animation
+                setTimeout(() => {
+                    rebeccaWalker.classList.remove('walk-in');
+                    rebeccaWalker.classList.add('walk-out');
+                }, 1000); // 1-second pause
+
+                // 4. After a short delay, show the speech bubble
+                setTimeout(() => {
+                    speechBubble.classList.remove('hidden');
+                }, 1000); // 1 second delay
+            } else {
+                // 5. Character has walked off-screen. Remove the element.
+                rebeccaWalker.remove();
+            }
+        });
+    }
 
     if (paperBag) {
         paperBag.addEventListener('click', openTheBag);

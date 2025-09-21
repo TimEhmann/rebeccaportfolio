@@ -133,9 +133,71 @@ main {
     transform: rotate(20deg);
 }
 
-.speech-bubble.hidden {
+.speech-bubble.hidden,
+#paper-bag.hidden {
     opacity: 0;
     transform: scale(0.5);
+    pointer-events: none;
+}
+
+#rebecca-walker {
+    position: absolute;
+    height: 40vh;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    /* Start off-screen */
+    opacity: 0; 
+}
+
+.walk-in {
+    animation: walk-in-anim 3s ease-in-out forwards;
+}
+
+.walk-out {
+    animation: walk-out-anim 3s ease-in-out forwards;
+}
+
+@keyframes walk-in-anim {
+    0%   { transform: translateX(-100vw) rotate(0deg) translateY(0); opacity: 0; }
+    
+    /* Mirrored from walk-out-anim */
+    10%  { transform: translateX(calc(-50% - 85vw)) rotate(5deg) translateY(-5px); opacity: 1; }
+    20%  { transform: translateX(calc(-50% - 70vw)) rotate(-5deg) translateY(0); }
+    30%  { transform: translateX(calc(-50% - 60vw)) rotate(5deg) translateY(-5px); }
+    40%  { transform: translateX(calc(-50% - 50vw)) rotate(-5deg) translateY(0); }
+    50%  { transform: translateX(calc(-50% - 40vw)) rotate(5deg) translateY(-5px); }
+    60%  { transform: translateX(calc(-50% - 30vw)) rotate(-5deg) translateY(0); }
+    70%  { transform: translateX(calc(-50% - 20vw)) rotate(5deg) translateY(-5px); }
+    80%  { transform: translateX(calc(-50% - 10vw)) rotate(-5deg) translateY(0); }
+    90%  { transform: translateX(calc(-50% - 5vw)) rotate(5deg) translateY(-5px); }
+
+    100% { transform: translateX(-50%) rotate(0deg); opacity: 1; }
+}
+
+@keyframes walk-out-anim {
+    0%   { transform: translateX(-50%) rotate(0deg); opacity: 1; }
+
+    /* Tilt 1 */
+    10%  { transform: translateX(calc(-50% + 5vw)) rotate(5deg) translateY(-5px); }
+    20%  { transform: translateX(calc(-50% + 10vw)) rotate(-5deg) translateY(0); }
+
+    /* Tilt 2 */
+    30%  { transform: translateX(calc(-50% + 20vw)) rotate(5deg) translateY(-5px); }
+    40%  { transform: translateX(calc(-50% + 30vw)) rotate(-5deg) translateY(0); }
+
+    /* Tilt 3 */
+    50%  { transform: translateX(calc(-50% + 40vw)) rotate(5deg) translateY(-5px); }
+    60%  { transform: translateX(calc(-50% + 50vw)) rotate(-5deg) translateY(0); }
+
+    /* Tilt 4 */
+    70%  { transform: translateX(calc(-50% + 60vw)) rotate(5deg) translateY(-5px); }
+    80%  { transform: translateX(calc(-50% + 70vw)) rotate(-5deg) translateY(0); }
+
+    /* Final steps off-screen */
+    90%  { transform: translateX(calc(-50% + 85vw)) rotate(5deg) translateY(-5px); }
+    100% { transform: translateX(100vw) rotate(0deg) translateY(0); opacity: 0; }
 }
 
 #paper-bag {
