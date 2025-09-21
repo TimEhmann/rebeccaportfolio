@@ -34,6 +34,14 @@ header {
     z-index: 1000;
 }
 
+.logo {
+    position: absolute;
+    left: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001; /* Ensure logo stays on top */
+}
+
 .logo img {
     height: 40px;
     transition: transform 0.3s ease;
@@ -43,13 +51,28 @@ header {
     transform: scale(1.1) rotate(-5deg);
 }
 
+nav {
+    width: 100%;
+    position: relative;
+}
+
 nav a {
     text-decoration: none;
     color: var(--dark-text);
-    margin-left: 2rem;
     font-weight: 500;
-    position: relative;
+    position: absolute;
     padding-bottom: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+nav a:first-child {
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+nav a:last-child {
+    right: 4rem;
 }
 
 nav a::after {
@@ -296,7 +319,9 @@ main {
 }
 
 .id-photo {
-    perspective: 1000px;
+    position: relative;
+    width: 200px;
+    height: 260px;
 }
 
 .id-photo img {
@@ -305,13 +330,12 @@ main {
     object-fit: cover;
     border-radius: 10px;
     filter: grayscale(100%);
-    transition: transform 0.6s ease;
-    transform-style: preserve-3d;
+    transition: opacity 1s ease;
     cursor: pointer;
 }
 
 .id-card:hover .id-photo img {
-    transform: rotateY(180deg);
+    opacity: 0;
 }
 
 .id-photo::after {
@@ -321,17 +345,17 @@ main {
     left: 0;
     width: 200px;
     height: 260px;
-    background-image: url('../images/rebecca-art.jpg');
+    background-image: url('../images/about/rebecca-art.jpg');
     background-size: cover;
     background-position: center;
     border-radius: 10px;
-    transform: rotateY(-180deg);
-    backface-visibility: hidden;
-    transition: transform 0.6s ease;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 1;
 }
 
 .id-card:hover .id-photo::after {
-    transform: rotateY(0deg);
+    opacity: 1;
 }
 
 .id-details {

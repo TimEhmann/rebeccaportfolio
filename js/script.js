@@ -8,12 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Data for our toasts ---
     // Make sure you have these images in the 'images/toasts/' folder
     const toastImages = [
-        'images/toasts/project1.png',
-        'images/toasts/project2.png',
-        'images/toasts/project3.png',
-        'images/toasts/project4.png',
-        'images/toasts/project5.png',
-        'images/toasts/project6.png',
+        'images/toasts/toast_fooddecode.svg',
+        'images/toasts/toast_niva.svg',
+        'images/toasts/toast_recuerdame.svg',
+        'images/toasts/toast_sewingbox.svg',
     ];
 
     if (paperBag) {
@@ -34,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 3. After the bag moves, change its image and fly out the toasts
         paperBag.addEventListener('transitionend', () => {
-            paperBag.src = 'images/bag-open.png';
+            paperBag.src = 'images/homepage/bag-open.png';
             launchToasts();
         }, { once: true }); // Listener runs only once
     }
