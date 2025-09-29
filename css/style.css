@@ -27,11 +27,12 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 2rem 4rem;
-    position: absolute;
+    position: fixed;
     width: 100%;
     top: 0;
     left: 0;
     z-index: 1000;
+    background-color: var(--background-color);
 }
 
 .logo {
@@ -412,12 +413,13 @@ main {
 }
 
 .id-card {
-    width: 700px;
+    width: 580px;
     max-width: 90vw;
-    background: white;
+    background: #f0eff2;
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.1);
     overflow: hidden;
+    position: relative; /* Add this to make it a positioning context */
 }
 
 .id-header {
@@ -426,7 +428,8 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-weight: bold;
+    font-weight: 900;
+    font-size: 1.1rem;
     letter-spacing: 2px;
 }
 
@@ -437,10 +440,9 @@ main {
 
 .id-body {
     display: flex;
-    padding: 2rem;
-    gap: 2rem;
+    padding: 1.5rem;
+    gap: 1.5rem;
     position: relative;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM6 53c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23E6E0F8' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
 }
 
 .id-photo {
@@ -485,15 +487,38 @@ main {
 
 .id-details {
     flex-grow: 1;
+    position: relative;
+}
+
+.id-details::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background-image: url('../images/logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.13;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.id-details > * {
+    position: relative;
+    z-index: 1;
 }
 
 .id-name {
     margin-bottom: 1.0rem;
-    border-bottom: 2px dashed #ddd;
+    border-bottom: 1px dashed #000;
 }
 
 .id-name p {
-    font-size: 2.0rem;
+    font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.1;
     font-family: 'Nunito Sans', sans-serif;
@@ -503,31 +528,205 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 0.3rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: 0.2rem;
+    padding-bottom: 0.3rem;
 }
 
 .id-field:not(:last-child):not(.no-border) {
-    margin-bottom: 1.0rem;
-    border-bottom: 2px dashed #ddd;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px dashed #000;
 }
 
 .id-field label {
-    font-size: 0.8rem;
-    color: #888;
+    font-size: 0.7rem;
+    color: #000;
     margin-bottom: 0;
 }
 
 .id-field span {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 500;
     text-align: right;
     font-family: 'Nunito Sans', sans-serif;
 }
 
-.id-field .signature {
-    font-family: 'Carattere', cursive;
-    font-size: 2.5rem;
+/* Special styling for signature field */
+.id-field.signature-field {
+    display: block;
+    position: relative;
+    margin-top: 1.2rem;
+    border-bottom: none;
+    height: 65px; /* Fixed height to create space */
+}
+
+.id-field.signature-field label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.id-field.signature-field::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 80px;
+    right: 0;
+    height: 1px;
+    background-color: #000;
+    z-index: 1;
+}
+
+
+
+/* Stickers overlay */
+.id-stickers {
+    position: absolute;
+    left: 0.5%;
+    top: 5.7%;
+    bottom: 3%;
+    pointer-events: none; /* Don't interfere with other interactions */
+    z-index: 10; /* Above other content */
+}
+
+.id-stickers img {
+    height: 100%; /* Fill the calculated height */
+    width: auto; /* Maintain aspect ratio */
+    object-fit: contain;
+}
+
+/* Signature overlay */
+.id-signature-overlay {
+    position: absolute;
+    right: 10%;
+    bottom: 2.5rem; /* Adjusted back closer to the signature line */
+    pointer-events: none;
+    z-index: 10;
+}
+
+.id-signature-overlay img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- UX/UI Page Styles --- */
+#ux-ui-main {
+    justify-content: flex-start;
+    padding-top: 5rem;
+    align-items: flex-start;
+    position: relative;
+    min-height: 100vh;
+}
+
+#ux-ui-main h1 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: left;
+    color: #333;
+    padding-left: 10%;
+    position: fixed;
+    top: 5rem;
+    z-index: 100;
+}
+
+#ux-ui-main h1 .fancy-u { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
+
+.ux-ui-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 10rem);
+    margin-top: 8rem;
+}
+
+.ux-ui-text-column {
+    position: fixed;
+    left: 7%;
+    width: 28%;
+    height: calc(100vh - 10rem);
+    overflow: hidden;
+    z-index: 50;
+}
+
+.project-info h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.project-info .collaborators {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+.project-info .semester {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.project-info .description {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.tools {
+    margin-top: 2rem;
+}
+
+.tools .tools-label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.tools p:not(.tools-label) {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+    color: #666;
+}
+
+.ux-ui-media-column {
+    position: absolute;
+    right: 7%;
+    width: 57%;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 8rem;
+    /* Hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.ux-ui-media-column::-webkit-scrollbar {
+    display: none; /* WebKit */
+}
+
+.media-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 5rem;
+}
+
+.media-content video,
+.media-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
 /* --- Responsive Design --- */
