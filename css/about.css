@@ -1,0 +1,200 @@
+/* --- About Page Styles --- */
+#about-main {
+    background: #f7f7f7;
+}
+
+.id-card {
+    width: 580px;
+    max-width: 90vw;
+    background: #f0eff2;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative; /* Add this to make it a positioning context */
+}
+
+.id-header {
+    background-color: var(--light-purple);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.id-header .id-logo {
+    height: 30px;
+    filter: invert(20%);
+}
+
+.id-body {
+    display: flex;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.id-photo {
+    position: relative;
+    width: 200px;
+    height: 260px;
+}
+
+.id-photo img {
+    width: 200px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(100%);
+    transition: opacity 1s ease;
+    cursor: pointer;
+}
+
+.id-card:hover .id-photo img {
+    opacity: 0;
+}
+
+.id-photo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 260px;
+    background-image: url('../images/about/rebecca-art.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 1;
+}
+
+.id-card:hover .id-photo::after {
+    opacity: 1;
+}
+
+.id-details {
+    flex-grow: 1;
+    position: relative;
+}
+
+.id-details::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background-image: url('../images/logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.13;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.id-details > * {
+    position: relative;
+    z-index: 1;
+}
+
+.id-name {
+    margin-bottom: 1.0rem;
+    border-bottom: 1px dashed #000;
+}
+
+.id-name p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.id-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.2rem;
+    padding-bottom: 0.3rem;
+}
+
+.id-field:not(:last-child):not(.no-border) {
+    margin-bottom: 0.7rem;
+    border-bottom: 1px dashed #000;
+}
+
+.id-field label {
+    font-size: 0.7rem;
+    color: #000;
+    margin-bottom: 0;
+}
+
+.id-field span {
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: right;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+/* Special styling for signature field */
+.id-field.signature-field {
+    display: block;
+    position: relative;
+    margin-top: 1.2rem;
+    border-bottom: none;
+    height: 65px; /* Fixed height to create space */
+}
+
+.id-field.signature-field label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.id-field.signature-field::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 80px;
+    right: 0;
+    height: 1px;
+    background-color: #000;
+    z-index: 1;
+}
+
+/* Stickers overlay */
+.id-stickers {
+    position: absolute;
+    left: 0.5%;
+    top: 5.7%;
+    bottom: 3%;
+    pointer-events: none; /* Don't interfere with other interactions */
+    z-index: 10; /* Above other content */
+}
+
+.id-stickers img {
+    height: 100%; /* Fill the calculated height */
+    width: auto; /* Maintain aspect ratio */
+    object-fit: contain;
+}
+
+/* Signature overlay */
+.id-signature-overlay {
+    position: absolute;
+    right: 10%;
+    bottom: 2.5rem; /* Adjusted back closer to the signature line */
+    pointer-events: none;
+    z-index: 10;
+}
+
+.id-signature-overlay img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}

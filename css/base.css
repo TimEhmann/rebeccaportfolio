@@ -1,0 +1,101 @@
+/* --- Global Styles & Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Carattere&family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+    --light-purple: #E6E0F8;
+    --dark-text: #333;
+    --background-color: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    background-color: var(--background-color);
+    color: var(--dark-text);
+    overflow-x: hidden; /* Prevent horizontal scroll during animations */
+}
+
+/* --- Header & Navigation --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: var(--background-color);
+}
+
+.logo {
+    position: absolute;
+    left: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001; /* Ensure logo stays on top */
+}
+
+.logo img {
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+nav {
+    width: 100%;
+    position: relative;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-weight: 500;
+    position: absolute;
+    padding-bottom: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+nav a:first-child {
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+nav a:last-child {
+    right: 4rem;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--dark-text);
+    transition: width 0.3s ease-in-out;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 6rem 2rem 2rem;
+}
