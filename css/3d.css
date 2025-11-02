@@ -1,0 +1,30 @@
+/* --- 3D Page Styles --- */
+.project-selection-container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    width: 80%;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.project-placeholder {
+    width: 400px;
+    height: 250px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.project-placeholder:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}

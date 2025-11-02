@@ -21,6 +21,7 @@
     font-style: normal; 
     font-size: 1.1em; 
     font-weight: normal;
+    margin-right: 0.1em;
 }
 #work-main h1 .fancy-y { 
     font-family: 'Carattere', cursive; 
@@ -29,6 +30,18 @@
     font-weight: normal;
 }
 #work-main h1 .fancy-u { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
+#work-main h1 .fancy-s { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
+#work-main h1 .fancy-d { 
     font-family: 'Carattere', cursive; 
     font-style: normal; 
     font-size: 1.1em; 
