@@ -5,14 +5,15 @@ class Carousel {
     this.el = el;
     this.carouselOptions = ['previous', 'next'];
     this.carouselData = [
-      { 'id': '1', 'src': 'images/work/motion/bearinspace.mp4' },
-      { 'id': '2', 'src': 'images/work/motion/bearinspace.mp4' },
-      { 'id': '3', 'src': 'images/work/motion/bearinspace.mp4' },
-      { 'id': '4', 'src': 'images/work/motion/bearinspace.mp4' },
-      { 'id': '5', 'src': 'images/work/motion/bearinspace.mp4' }
+      { 'id': '1', 'src': '../images/work/motion/bearinspace.mp4' },
+      { 'id': '2', 'src': '../images/work/motion/bearinspace.mp4' },
+      { 'id': '3', 'src': '../images/work/motion/bearinspace.mp4' },
+      { 'id': '4', 'src': '../images/work/motion/bearinspace.mp4' },
+      { 'id': '5', 'src': '../images/work/motion/bearinspace.mp4' }
     ];
     this.carouselInView = [1, 2, 3, 4, 5];
     this.carouselContainer;
+    // We need to track interaction to enable autoplay with sound
     this.userHasInteracted = false;
   }
 
@@ -35,6 +36,10 @@ class Carousel {
 
     this.carouselOptions.forEach((option) => {
       const btn = document.createElement('button');
+      const axSpan = document.createElement('span');
+      axSpan.innerText = option;
+      axSpan.className = 'ax-hidden';
+      btn.append(axSpan);
       btn.className = `carousel-control carousel-control-${option}`;
       btn.setAttribute('data-name', option);
       controls.append(btn);
@@ -52,96 +57,10 @@ class Carousel {
 
     const video = document.createElement('video');
     video.src = item.src;
-    video.muted = true;
-    video.loop = true;
-
-    const controlsContainer = this.createVideoControls(video, itemWrapper);
+    video.loop = true; // Keep loop enabled
     
-    itemWrapper.append(video, controlsContainer);
+    itemWrapper.append(video);
     return itemWrapper;
-  }
-
-  createVideoControls(video, wrapper) {
-    const controls = document.createElement('div');
-    controls.className = 'video-controls';
-
-    const playPauseBtn = document.createElement('button');
-    playPauseBtn.innerHTML = '▶'; // Play icon
-
-    const progressBarContainer = document.createElement('div');
-    progressBarContainer.className = 'progress-bar-container';
-    const progressBar = document.createElement('div');
-    progressBar.className = 'progress-bar';
-    progressBarContainer.appendChild(progressBar);
-
-    const volumeBtn = document.createElement('button');
-    volumeBtn.innerHTML = '🔇'; // Mute icon
-
-    const volumeSlider = document.createElement('input');
-    volumeSlider.type = 'range';
-    volumeSlider.className = 'volume-slider';
-    volumeSlider.min = '0';
-    volumeSlider.max = '1';
-    volumeSlider.step = '0.1';
-    volumeSlider.value = '1';
-
-    const timeDisplay = document.createElement('span');
-    timeDisplay.className = 'time-display';
-    timeDisplay.textContent = '0:00 / 0:00';
-
-    const fullscreenBtn = document.createElement('button');
-    fullscreenBtn.innerHTML = '⛶'; // Fullscreen icon
-
-    controls.append(playPauseBtn, progressBarContainer, volumeBtn, volumeSlider, timeDisplay, fullscreenBtn);
-
-    // Event Listeners
-    playPauseBtn.addEventListener('click', () => video.paused ? video.play() : video.pause());
-    video.addEventListener('play', () => playPauseBtn.innerHTML = '❚❚'); // Pause icon
-    video.addEventListener('pause', () => playPauseBtn.innerHTML = '▶'); // Play icon
-
-    video.addEventListener('timeupdate', () => {
-        const progress = (video.currentTime / video.duration) * 100;
-        progressBar.style.width = `${progress}%`;
-        timeDisplay.textContent = `${this.formatTime(video.currentTime)} / ${this.formatTime(video.duration || 0)}`;
-    });
-
-    progressBarContainer.addEventListener('click', (e) => {
-        const rect = progressBarContainer.getBoundingClientRect();
-        const pos = (e.pageX - rect.left) / rect.width;
-        video.currentTime = pos * video.duration;
-    });
-
-    volumeBtn.addEventListener('click', () => {
-        video.muted = !video.muted;
-    });
-
-    video.addEventListener('volumechange', () => {
-        volumeSlider.value = video.volume;
-        volumeBtn.innerHTML = video.muted || video.volume === 0 ? '🔇' : '🔊';
-    });
-
-    volumeSlider.addEventListener('input', (e) => {
-        video.volume = e.target.value;
-        video.muted = e.target.value === '0';
-    });
-
-    fullscreenBtn.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-            wrapper.requestFullscreen().catch(err => {
-                alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
-            });
-        } else {
-            document.exitFullscreen();
-        }
-    });
-
-    return controls;
-  }
-
-  formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
   }
 
   updateVideoPlayback() {
@@ -149,13 +68,17 @@ class Carousel {
     videos.forEach(video => {
         const wrapper = video.closest('.carousel-item');
         if (wrapper.classList.contains('carousel-item-2')) {
+            // Add native controls to the center video
+            video.setAttribute('controls', 'true');
+            // If the user has clicked next/prev, autoplay the new center video with sound
             if (this.userHasInteracted) {
                 video.muted = false;
+                video.play().catch(e => console.error("Autoplay was prevented.", e));
             }
-            video.play().catch(e => console.error("Autoplay was prevented.", e));
         } else {
+            // Remove controls and pause the video if it's not in the center
+            video.removeAttribute('controls');
             video.pause();
-            video.muted = true;
         }
     });
   }
@@ -164,6 +87,7 @@ class Carousel {
     controls.forEach(control => {
       control.onclick = (event) => {
         event.preventDefault();
+        // On the first click, set the flag
         if (!this.userHasInteracted) {
             this.userHasInteracted = true;
         }
