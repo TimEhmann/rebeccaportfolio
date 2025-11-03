@@ -86,3 +86,19 @@
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
+
+.image-row {
+    display: flex;
+    gap: 1rem; /* Adjust the space between images */
+}
+
+/* Add this new rule */
+.image-row img {
+    flex: 1; /* Allows the images to grow and shrink to fill the space */
+    min-width: 0; /* Prevents flexbox from overflowing with large images */
+}
+
+.media-item-background {
+    padding: 2rem; /* Add some padding around the image */
+    box-sizing: border-box;
+}
