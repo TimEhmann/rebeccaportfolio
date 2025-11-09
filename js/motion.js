@@ -5,9 +5,9 @@ class Carousel {
     this.el = el;
     this.carouselOptions = ['previous', 'next'];
     this.carouselData = [
-      { 'id': '1', 'src': '../images/work/motion/recuerdame.mp4' },
-      { 'id': '2', 'src': '../images/work/motion/bearinspace.mp4' },
-      { 'id': '3', 'src': '../images/work/motion/bearinspace.mp4' },
+      { 'id': '1', 'src': '../../images/work/motion/recuerdame.mp4' },
+      { 'id': '2', 'src': '../../images/work/motion/bearinspace.mp4' },
+      { 'id': '3', 'src': '../../images/work/motion/entspektor.mp4' },
     ];
     this.carouselInView = [1, 2, 3];
     this.carouselContainer;
