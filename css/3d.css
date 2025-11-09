@@ -1,16 +1,18 @@
 /* --- 3D Page Styles --- */
 .project-selection-container {
     display: flex;
-    justify-content: center;
     gap: 4rem;
-    width: 80%;
+    width: 100%; /* Make container full-width */
+    padding: 0 10%; /* Apply same horizontal padding as the title */
+    box-sizing: border-box; /* Ensure padding is included in the width */
     margin-top: 2rem;
     flex-wrap: wrap;
 }
 
 .project-placeholder {
-    width: 400px;
-    height: 250px;
+    flex: 1; /* Allow the item to grow and fill available space */
+    aspect-ratio: 1 / 1; /* Maintain a 1:1 square ratio */
+    min-width: 350px; /* Set a minimum width before wrapping */
     background-color: #f0f0f0;
     border-radius: 15px;
     display: flex;
@@ -22,9 +24,54 @@
     font-weight: bold;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden; /* This is crucial for cropping */
+}
+
+.project-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This crops the image to fit, centered by default */
+    transition: transform 0.3s ease;
+}
+
+.project-placeholder:hover img {
+    transform: scale(1.05);
+}
+
+#project-sewing-box img {
+    object-position: 20% 50%; /* Shifts the center point left (X-axis) */
+}
+
+.project-placeholder .project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    transition: background 0.3s ease;
+}
+
+.project-placeholder:hover .project-overlay {
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .project-placeholder:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.project-placeholder.placeholder-only {
+    cursor: default;
+    background-color: #e9e9e9;
+    color: #aaa;
+}
+
+.project-placeholder.placeholder-only:hover {
+    transform: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }

@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UX/UI Design - Rebecca Friedl Padilla</title>
     <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/work.css">
+    <link rel="stylesheet" href="../css/3d.css"> <!-- Reusing 3d styles for consistency -->
     <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
@@ -14,43 +15,23 @@
             <img src="../images/logo.png" alt="RFP Logo">
         </a>
         <nav>
-            <a href="../work.html">work</a>
+            <a href="../work.html" class="active">work</a>
             <a href="../about.html">about</a>
         </nav>
     </header>
 
-    <main id="ux-ui-main">        
-        <div class="ux-ui-container">
-            <!-- Fixed left column with text -->
-            <div class="ux-ui-text-column">
-                <div class="project-info">
-                    <h2>FOODDECODE</h2>
-                    <p class="collaborators">mit Talea Reckleben, Rufus Plaga und Tabea Wagner</p>
-                    <p class="semester">Sem3.2024</p>
-                    
-                    <p class="description">
-                        Im Fach User Experience Design entstand der Prototyp der Website FoodDecode. Ziel war es, das wichtige Thema gesunder Ernährung und irreführender Lebensmittelwerbung für alle verständlich und zugänglich zu machen. Durch den gezielten Einsatz von Illustrationen wird die Nutzererfahrung aufgelockert, komplexe Inhalte werden leichter verständlich und die Usability verbessert. Der illustrierte Stil unterstützt zudem eine konsistente und wiedererkennbare Designsprache, die User intuitiv durch die Seite führt und positive Interaktionen fördert.
-                    </p>
-                    
-                    <div class="tools">
-                        <p class="tools-label">Tools:</p>
-                        <p>adobe illustrator</p>
-                        <p>adobe indesign</p>
-                        <p>figma</p>
-                    </div>
+    <main id="work-main">
+        <h1>U<span class="fancy-x">X</span>/U<span class="fancy-i">I</span> DE<span class="fancy-s">S</span>IGN</h1>
+        
+        <div class="project-selection-container">
+            <a href="fooddecode.html" class="project-placeholder">
+                <img src="../images/work/ux-ui/screens.png" alt="FoodDecode Project Thumbnail">
+                <div class="project-overlay">
+                    <span>FOODDECODE</span>
                 </div>
-            </div>
-            
-            <!-- Scrollable right column with images/videos -->
-            <div class="ux-ui-media-column">
-                <div class="media-content">
-                    <video autoplay muted loop>
-                        <source src="../images/work/ux-ui/startseite.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <img src="../images/work/ux-ui/styleguide.png" alt="FoodDecode Styleguide">
-                    <img src="../images/work/ux-ui/screens.png" alt="FoodDecode Screen">
-                </div>
+            </a>
+            <div class="project-placeholder placeholder-only">
+                <span>More to come</span>
             </div>
         </div>
     </main>

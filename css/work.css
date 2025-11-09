@@ -47,6 +47,24 @@
     font-size: 1.1em; 
     font-weight: normal;
 }
+#work-main h1 .fancy-x { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
+#work-main h1 .fancy-f { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
+#work-main h1 .fancy-r { 
+    font-family: 'Carattere', cursive; 
+    font-style: normal; 
+    font-size: 1.1em; 
+    font-weight: normal;
+}
 
 /* The main container that acts as our positioning "universe" */
 .menu-layout-container {
