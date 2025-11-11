@@ -8,8 +8,9 @@ class Carousel {
       { 'id': '1', 'src': '../../images/work/motion/recuerdame.mp4' },
       { 'id': '2', 'src': '../../images/work/motion/bearinspace.mp4' },
       { 'id': '3', 'src': '../../images/work/motion/entspektor.mp4' },
+      { 'id': '4', 'src': '../../images/work/motion/codycooking.mp4' },
     ];
-    this.carouselInView = [1, 2, 3];
+    this.carouselInView = [1, 2, 3, 4];
     this.carouselContainer;
     // We need to track interaction to enable autoplay with sound
     this.userHasInteracted = false;

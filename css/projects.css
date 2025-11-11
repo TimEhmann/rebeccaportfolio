@@ -65,8 +65,8 @@
 }
 
 .ux-ui-media-column {
-    margin-left: 35%; /* Push it to the right */
-    width: 57%;
+    margin-left: 38%; /* Push it to the right */
+    width: 54%;
     margin-right: 7%;
     /* Remove fixed positioning and internal scrolling */
 }
@@ -87,6 +87,14 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
+.media-content .media-title-image {
+    box-shadow: none; /* Remove the shadow */
+    border-radius: 0; /* Remove the rounded corners */
+    height: 2.5rem; /* Set a fixed height (e.g., 64px) for all title images */
+    width: max-content;  /* Allow the width to adjust automatically to maintain aspect ratio */
+    margin-bottom: -1rem; /* Reduce the gap to the image below */
+}
+
 .image-row {
     display: flex;
     gap: 1rem; /* Adjust the space between images */
@@ -101,4 +109,34 @@
 .media-item-background {
     padding: 2rem; /* Add some padding around the image */
     box-sizing: border-box;
+}
+
+.media-item-overlay-container {
+    position: relative; /* Establishes a positioning context for the overlay */
+}
+
+.figma-link-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(26, 26, 26, 0.7); /* Semi-transparent dark background */
+    border-radius: 1.5rem; /* Changed from 50% to create a rounded square */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.figma-link-overlay:hover {
+    background-color: rgba(26, 26, 26, 0.9); /* Darken on hover */
+    transform: translate(-50%, -50%) scale(1.1); /* Slightly enlarge on hover */
+}
+
+.figma-link-overlay img {
+    width: 10rem; /* Set a fixed size for the Figma logo */
+    height: 10rem; /* Ensure the image is a perfect square */
+    box-shadow: none; /* Override default image shadow */
+    border-radius: 0.75rem; /* Changed from 50% to give the image small rounded corners */
+    object-fit: cover; /* Ensures the image fills the container without distortion */
 }
