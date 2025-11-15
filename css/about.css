@@ -1,10 +1,28 @@
 /* --- About Page Styles --- */
 #about-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 4rem 4rem; /* Increased top padding to move content below the header */
     background: #FFFFFF;
+    flex-direction: row;
+    width: 100%; /* Ensure it takes full width */
+}
+
+.id-card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    flex-basis: 50%; /* Match flex-basis of about-text */
+    max-width: 600px; /* Match max-width of about-text */
 }
 
 .id-card {
-    width: 580px;
+    flex-basis: 50%;
+    width: 100%;
+    max-width: 580px;
     max-width: 90vw;
     background: #f0eff2;
     border-radius: 20px;
@@ -47,33 +65,6 @@
     height: 260px;
     object-fit: cover;
     border-radius: 10px;
-    filter: grayscale(100%);
-    transition: opacity 1s ease;
-    cursor: pointer;
-}
-
-.id-card:hover .id-photo img {
-    opacity: 0;
-}
-
-.id-photo::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 200px;
-    height: 260px;
-    background-image: url('../images/about/rebecca-art.jpg');
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px;
-    opacity: 0;
-    transition: opacity 1s ease;
-    z-index: 1;
-}
-
-.id-card:hover .id-photo::after {
-    opacity: 1;
 }
 
 .id-details {
@@ -197,4 +188,39 @@
     height: 40px;
     width: auto;
     object-fit: contain;
+}
+
+.about-text {
+    flex-basis: 50%;
+    max-width: 600px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #333;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+.cv-button {
+    display: inline-block;
+    background-color: var(--light-purple);
+    color: var(--dark-text);
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.cv-button:hover {
+    background-color: #d9d1f3; /* A slightly darker shade of light-purple */
+    transform: translateY(-2px);
 }
