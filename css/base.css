@@ -81,14 +81,18 @@ nav a::after {
     bottom: 0;
     left: 0;
     width: 0%;
-    height: 2px;
-    background-color: var(--dark-text);
+    height: 3px;
+    background-color: var(--light-purple);
     transition: width 0.3s ease-in-out;
 }
 
 nav a:hover::after,
 nav a.active::after {
     width: 100%;
+}
+
+nav a.active::after {
+    background-color: var(--light-purple);
 }
 
 main {
