@@ -59,7 +59,7 @@
     border-radius: 10px;
 }
 
-.carousel-item:fullscreen video {
+.carousel-item video:fullscreen {
     object-fit: contain;
 }
 
