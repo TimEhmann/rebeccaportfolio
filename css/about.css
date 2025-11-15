@@ -10,7 +10,7 @@
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.1);
     overflow: hidden;
-    position: relative; /* Add this to make it a positioning context */
+    position: relative;
 }
 
 .id-header {
@@ -188,7 +188,7 @@
 .id-signature-overlay {
     position: absolute;
     right: 10%;
-    bottom: 2.5rem; /* Adjusted back closer to the signature line */
+    bottom: 2.5rem;
     pointer-events: none;
     z-index: 10;
 }

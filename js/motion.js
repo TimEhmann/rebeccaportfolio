@@ -12,7 +12,6 @@ class Carousel {
     ];
     this.carouselInView = [1, 2, 3, 4];
     this.carouselContainer;
-    // We need to track interaction to enable autoplay with sound
     this.userHasInteracted = false;
   }
 
@@ -28,7 +27,6 @@ class Carousel {
         const videoIndex = this.carouselData.findIndex(item => item.name === videoName);
         if (videoIndex !== -1) {
             // We want the selected video to be in the center (second position)
-            // Let's rotate the array until the desired video is at the second position
             while (this.carouselData[1].name !== videoName) {
                 this.next();
             }
@@ -85,13 +83,11 @@ class Carousel {
         if (wrapper.classList.contains('carousel-item-2')) {
             // Add native controls to the center video
             video.setAttribute('controls', 'true');
-            // If the user has clicked next/prev, autoplay the new center video with sound
             if (this.userHasInteracted) {
                 video.muted = false;
                 video.play().catch(e => console.error("Autoplay was prevented.", e));
             }
         } else {
-            // Remove controls and pause the video if it's not in the center
             video.removeAttribute('controls');
             video.pause();
         }

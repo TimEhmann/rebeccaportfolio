@@ -17,7 +17,7 @@ body {
     font-family: 'Nunito Sans', sans-serif;
     background-color: var(--background-color);
     color: var(--dark-text);
-    overflow-x: hidden; /* Prevent horizontal scroll during animations */
+    overflow-x: hidden;
 }
 
 /* --- Header & Navigation --- */
@@ -39,7 +39,7 @@ header {
     left: 4rem;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 1001; /* Ensure logo stays on top */
+    z-index: 1001;
 }
 
 .logo img {
