@@ -2,59 +2,53 @@
 #home-main {
     position: relative;
     justify-content: center;
+    align-items: center;
 }
 
 .speech-bubble {
     position: absolute;
-    top: 30%;
-    left: 60%;
-    background: var(--background-color);
-    padding: 1rem 1.5rem;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    transform-origin: bottom left;
+    /* Position the container's bottom-left corner relative to the center */
+    left: calc(50% + 7rem); /* (Bag width / 2) - a small offset */
+    bottom: calc(50% + 9rem); /* (Bag height / 2) - a small offset */
+    
+    /* Use flexbox to align the arrow and text */
+    display: flex;
+    align-items: flex-start; /* Align items to the top */
+    gap: 1rem;
+
+    /* Remove old bubble styles */
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+.speech-bubble img {
+    padding-top: 1.5rem; /* Adjust to align with text */
+    width: 4rem; /* Adjust size of the arrow */
+}
+
+.speech-bubble p {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding-top: 0rem; /* Align text with the top of the arrow's curve */
+}
+
+/* Remove the old bubble tail */
 .speech-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: 5px;
-    left: -20px;
-    width: 0;
-    height: 0;
-    border: 15px solid transparent;
-    border-top-color: var(--background-color);
-    border-bottom: 0;
-    border-left: 0;
-    transform: rotate(20deg);
+    display: none;
 }
 
-.speech-bubble.hidden,
-#paper-bag.hidden {
+.speech-bubble.hidden {
     opacity: 0;
     transform: scale(0.5);
-    pointer-events: none;
-}
-
-#rebecca-walker {
-    position: absolute;
-    height: 40vh;
-    bottom: 25%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9;
-    /* Start off-screen */
-    opacity: 0; 
-}
-
-.walk-in {
-    animation: walk-in-anim 3s ease-in-out forwards;
-}
-
-.walk-out {
-    animation: walk-out-anim 3s ease-in-out forwards;
 }
 
 @keyframes walk-in-anim {
