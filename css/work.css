@@ -1,12 +1,12 @@
 /* --- Work Page Styles --- */
 #work-main {
-    justify-content: flex-start; /* Align content to the top */
+    justify-content: flex-start;
     padding-top: 5rem;
     align-items: flex-start;
 }
 
 #work-main h1 {
-    font-size: clamp(2.5rem, 8vw, 6rem); /* Responsive font size */
+    font-size: clamp(2.5rem, 8vw, 6rem);
     font-family: 'Nunito Sans', sans-serif;
     font-weight: bold;
     margin-bottom: 2rem;
@@ -15,7 +15,6 @@
     padding-left: 10%;
 }
 
-/* Fancy letters in the title */
 #work-main h1 .fancy-letter {
     font-family: 'Carattere', cursive;
     font-style: normal;
@@ -30,167 +29,85 @@
 .menu-layout-container {
     position: relative;
     width: 80%;
-    height: 70vh; /* Adjust height of the entire layout area */
+    max-width: 1400px; /* Prevents layout from getting too large on ultrawide monitors */
     margin: 0 auto;
+    
+    /* This forces the container to always have a ~16:8 aspect ratio */
+    aspect-ratio: 16 / 8;
+}
+
+/* A wrapper for each menu item group */
+.menu-item {
+    position: absolute;
+    /* border: 1px solid blue; */
 }
 
 /* General styles for all visual elements */
 .menu-image, .menu-scribble, .menu-label {
     position: absolute;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    pointer-events: none; /* Make them "see-through" to clicks */
+    pointer-events: none;
 }
 
-/* Layering order */
 .menu-scribble { z-index: 1; }
 .menu-image    { z-index: 2; }
 .menu-label    { z-index: 3; }
 
 .menu-label {
-    font-size: clamp(3.0rem, 2.2vw, 3.0rem);
+    font-size: clamp(1.5rem, 2.2vw, 2.5rem); /* Corrected clamp */
     font-weight: 300;
     line-height: 1.1;
     text-transform: uppercase;
     text-align: left;
 }
 
-/* The invisible clickable/hoverable area */
 .menu-hitbox {
-    position: absolute;
-    z-index: 4; /* On top of everything */
-    cursor: pointer;
-    /* UNCOMMENT THE LINE BELOW TO SEE THE HITBOXES WHILE YOU ADJUST THEM */
-    /* background-color: rgba(255, 0, 0, 0.2); */
-}
-
-/* --- Hover Animations --- */
-/* When we hover the hitbox, we animate its siblings */
-#hitbox-motion:hover ~ #image-motion { transform: rotate(-8deg) scale(1.05); }
-#hitbox-3d:hover ~ #image-3d { transform: rotate(8deg) scale(1.05); }
-#hitbox-uxui:hover ~ #image-uxui { transform: rotate(-5deg) scale(1.05) translateY(-5px); }
-#hitbox-graphic:hover ~ #image-graphic { transform: rotate(5deg) scale(1.05) translateY(-5px); }
-
-/* Animate scribbles slightly differently for a dynamic feel */
-#hitbox-motion:hover ~ #scribble-motion,
-#hitbox-3d:hover ~ #scribble-3d,
-#hitbox-uxui:hover ~ #scribble-uxui,
-#hitbox-graphic:hover ~ #scribble-graphic {
-    transform: scale(1.02);
-}
-
-/*
-=====================================================================
-    THE CONTROL PANEL - ADJUST EVERYTHING HERE
-=====================================================================
-- 'top' / 'left': Position from the top-left corner of the container.
-- 'width' / 'height': Size of the element.
-- Use percentages (%) to keep things responsive.
-*/
-
-/* --- 1. Motion Design (Cookie) --- */
-#hitbox-motion   { top: 0%;  left: 25%; width: 38%;  height: 50%; }
-#image-motion    { top: 0%; left: 25%; width: 20%; }
-#scribble-motion { top: 5%;  left: 27%; width: 27%; }
-#label-motion    { top: 25%; left: 47%; }
-
-/* --- 2. 3D Design (Croissant) --- */
-#hitbox-3d   { top: 35%; left: 0%;  width: 25%;  height: 60%; }
-#image-3d    { top: 55%; left: 3%; width: 20%; }
-#scribble-3d { top: 45%; left: 0%;  width: 25%; }
-#label-3d    { top: 35%; left: 1%; }
-
-/* --- 3. UX/UI Design (Muffin) --- */
-#hitbox-uxui   { top: -10%; left: 71%;  width: 26%; height: 65%; }
-#image-uxui    { top: 14%; left: 73%; width: 20%; }
-#scribble-uxui { top: 2%; left: 72%;  width: 22.5%; }
-#label-uxui    { top: -10%; left: 71%; }
-
-/* --- 4. Graphic Design (Toast) --- */
-#hitbox-graphic   { top: 55%; left: 46%; width: 39%; height: 46%; }
-#image-graphic    { top: 58%; left: 48%; width: 18%; }
-#scribble-graphic { top: 58%; left: 46%; width: 28.5%; }
-#label-graphic    { top: 68%; left: 71%; }
-
-/* --- Project Selection Styles (from 3d.css) --- */
-.project-selection-container {
-    display: flex;
-    gap: 4rem;
-    width: 100%; /* Make container full-width */
-    padding: 0 10%; /* Apply same horizontal padding as the title */
-    box-sizing: border-box; /* Ensure padding is included in the width */
-    margin-top: 2rem;
-    flex-wrap: wrap;
-}
-
-.project-placeholder {
-    flex: 1; /* Allow the item to grow and fill available space */
-    aspect-ratio: 1 / 1; /* Maintain a 1:1 square ratio */
-    min-width: 350px; /* Set a minimum width before wrapping */
-    background-color: #f0f0f0;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    color: #333;
-    font-size: 1.5rem;
-    font-weight: bold;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    position: relative;
-    overflow: hidden; /* This is crucial for cropping */
-}
-
-.project-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* This crops the image to fit, centered by default */
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.project-placeholder:hover img {
-    transform: scale(1.05);
-    filter: blur(4px);
-}
-
-#project-sewing-box img {
-    object-position: 20% 50%; /* Shifts the center point left (X-axis) */
-}
-
-.project-placeholder .project-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    font-size: 1.8rem;
-    font-weight: bold;
-    letter-spacing: 1px;
+    z-index: 4;
+    cursor: pointer;
+    /* UNCOMMENT THE LINE BELOW TO SEE THE HITBOXES */
+    /* background-color: rgba(255, 0, 0, 0.2); */
 }
 
-.project-placeholder:hover .project-overlay {
-    opacity: 1;
+/* --- Hover Animations (Updated for new structure) --- */
+.menu-item:hover .menu-image {
+    transform: scale(1.05);
+}
+#menu-item-motion:hover .menu-image { transform: rotate(-8deg) scale(1.05); }
+#menu-item-3d:hover .menu-image { transform: rotate(8deg) scale(1.05); }
+#menu-item-uxui:hover .menu-image { transform: rotate(-5deg) scale(1.05) translateY(-5px); }
+#menu-item-graphic:hover .menu-image { transform: rotate(5deg) scale(1.05) translateY(-5px); }
+
+.menu-item:hover .menu-scribble {
+    transform: scale(1.02);
 }
 
-.project-placeholder:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
+/* --- 1. Motion Design (Cookie) --- */
+/* This positions the entire group where your hitbox was */
+#menu-item-motion { top: 0%;  left: 25%; width: 38%;  height: 50%; }
+/* These values now position the elements INSIDE the group wrapper */
+#menu-item-motion .menu-image    { top: 0%; left: 0%; width: 52%; }
+#menu-item-motion .menu-scribble { top: 10%;  left: 5%; width: 71%; }
+#menu-item-motion .menu-label    { top: 50%; left: 58%; }
 
-.project-placeholder.placeholder-only {
-    cursor: default;
-    background-color: #e9e9e9;
-    color: #aaa;
-}
+/* --- 2. 3D Design (Croissant) --- */
+#menu-item-3d { top: 35%; left: 0%;  width: 25%;  height: 60%; }
+#menu-item-3d .menu-image    { top: 33%; left: 12%; width: 80%; }
+#menu-item-3d .menu-scribble { top: 16%; left: 0%;  width: 100%; }
+#menu-item-3d .menu-label    { top: 0%; left: 4%; }
 
-.project-placeholder.placeholder-only:hover {
-    transform: none;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-}
+/* --- 3. UX/UI Design (Muffin) --- */
+#menu-item-uxui { top: -10%; left: 71%;  width: 26%; height: 65%; }
+#menu-item-uxui .menu-image    { top: 37%; left: 4%; width: 77%; }
+#menu-item-uxui .menu-scribble { top: 18%; left: 0%;  width: 86%; }
+#menu-item-uxui .menu-label    { top: 0%; left: 10%; }
+
+/* --- 4. Graphic Design (Toast) --- */
+#menu-item-graphic { top: 55%; left: 46%; width: 39%; height: 46%; }
+#menu-item-graphic .menu-image    { top: 7%; left: 5%; width: 46%; }
+#menu-item-graphic .menu-scribble { top: 5%; left: 0%; width: 73%; }
+#menu-item-graphic .menu-label    { top: 30%; left: 65%; }

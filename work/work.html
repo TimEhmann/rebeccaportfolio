@@ -6,7 +6,7 @@
     <title>Work - Rebecca Friedl Padilla</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/work.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <!-- Note: responsive.css is often loaded last -->
 </head>
 <body>
     <header>
@@ -24,29 +24,37 @@
         
         <div class="menu-layout-container">
 
-            <!-- Item 1: 3D Design (Croissant) -->
-            <a href="3d/index.html" class="menu-hitbox" id="hitbox-3d"></a>
-            <img src="../images/work/work-page/croissant.png" alt="Croissant" class="menu-image" id="image-3d">
-            <img src="../images/work/work-page/croissantscribble.png" alt="" class="menu-scribble" id="scribble-3d">
-            <span class="menu-label" id="label-3d">3D DESIGN</span>
-
-            <!-- Item 2: Motion Design (Cookie) -->
-            <a href="motion/index.html" class="menu-hitbox" id="hitbox-motion"></a>
-            <img src="../images/work/work-page/cookie.png" alt="Cookie" class="menu-image" id="image-motion">
-            <img src="../images/work/work-page/cookiescribble.png" alt="" class="menu-scribble" id="scribble-motion">
-            <span class="menu-label" id="label-motion">MOTION<br>DESIGN</span>
+            <!-- Item 1: Motion Design (Cookie) -->
+            <div class="menu-item" id="menu-item-motion">
+                <a href="motion/index.html" class="menu-hitbox"></a>
+                <img src="../images/work/work-page/cookie.png" alt="Cookie" class="menu-image">
+                <img src="../images/work/work-page/cookiescribble.png" alt="" class="menu-scribble">
+                <span class="menu-label">MOTION<br>DESIGN</span>
+            </div>
             
+            <!-- Item 2: 3D Design (Croissant) -->
+            <div class="menu-item" id="menu-item-3d">
+                <a href="3d/index.html" class="menu-hitbox"></a>
+                <img src="../images/work/work-page/croissant.png" alt="Croissant" class="menu-image">
+                <img src="../images/work/work-page/croissantscribble.png" alt="" class="menu-scribble">
+                <span class="menu-label">3D DESIGN</span>
+            </div>
+
             <!-- Item 3: UX/UI Design (Muffin) -->
-            <a href="ux-ui/index.html" class="menu-hitbox" id="hitbox-uxui"></a>
-            <img src="../images/work/work-page/muffin.png" alt="Muffin" class="menu-image" id="image-uxui">
-            <img src="../images/work/work-page/muffinscribble.png" alt="" class="menu-scribble" id="scribble-uxui">
-            <span class="menu-label" id="label-uxui">UX/UI<br>DESIGN</span>
+            <div class="menu-item" id="menu-item-uxui">
+                <a href="ux-ui/index.html" class="menu-hitbox"></a>
+                <img src="../images/work/work-page/muffin.png" alt="Muffin" class="menu-image">
+                <img src="../images/work/work-page/muffinscribble.png" alt="" class="menu-scribble">
+                <span class="menu-label">UX/UI<br>DESIGN</span>
+            </div>
 
             <!-- Item 4: Graphic Design (Toast) -->
-            <a href="grafik/index.html" class="menu-hitbox" id="hitbox-graphic"></a>
-            <img src="../images/work/work-page/toastbrot.png" alt="Toast" class="menu-image" id="image-graphic">
-            <img src="../images/work/work-page/toastscribble.png" alt="" class="menu-scribble" id="scribble-graphic">
-            <span class="menu-label" id="label-graphic">GRAPHIC<br>DESIGN</span>
+            <div class="menu-item" id="menu-item-graphic">
+                <a href="grafik/index.html" class="menu-hitbox"></a>
+                <img src="../images/work/work-page/toastbrot.png" alt="Toast" class="menu-image">
+                <img src="../images/work/work-page/toastscribble.png" alt="" class="menu-scribble">
+                <span class="menu-label">GRAPHIC<br>DESIGN</span>
+            </div>
 
         </div>
     </main>
