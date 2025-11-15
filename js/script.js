@@ -7,10 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Data for our toasts with links ---
     const toastData = [
+        { img: 'images/toasts/toast_die4u.png', href: 'work/grafik/die_4_u.html' },
+        { img: 'images/toasts/toast_entspektor.png', href: 'work/motion/index.html?video=entspektor' },
         { img: 'images/toasts/toast_fooddecode.svg', href: 'work/ux-ui/fooddecode.html' },
         { img: 'images/toasts/toast_niva.svg', href: 'work/3d/niva.html' },
-        { img: 'images/toasts/toast_recuerdame.svg', href: 'work/motion/index.html' },
-        { img: 'images/toasts/toast_sewingbox.svg', href: 'work/3d/sewing-box.html' },
+        { img: 'images/toasts/toast_recuerdame.svg', href: 'work/motion/index.html?video=recuerdame' },
+        { img: 'images/toasts/toast_sewingbox.png', href: 'work/3d/sewing-box.html' },
     ];
 
     if (paperBag) {

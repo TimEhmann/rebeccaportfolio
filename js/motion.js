@@ -5,10 +5,10 @@ class Carousel {
     this.el = el;
     this.carouselOptions = ['previous', 'next'];
     this.carouselData = [
-      { 'id': '1', 'src': '../../images/work/motion/recuerdame.mp4' },
-      { 'id': '2', 'src': '../../images/work/motion/bearinspace.mp4' },
-      { 'id': '3', 'src': '../../images/work/motion/entspektor.mp4' },
-      { 'id': '4', 'src': '../../images/work/motion/codycooking.mp4' },
+      { 'id': '1', 'src': '../../images/work/motion/recuerdame.mp4', 'name': 'recuerdame' },
+      { 'id': '2', 'src': '../../images/work/motion/bearinspace.mp4', 'name': 'bearinspace' },
+      { 'id': '3', 'src': '../../images/work/motion/entspektor.mp4', 'name': 'entspektor' },
+      { 'id': '4', 'src': '../../images/work/motion/codycooking.mp4', 'name': 'codycooking' },
     ];
     this.carouselInView = [1, 2, 3, 4];
     this.carouselContainer;
@@ -18,6 +18,22 @@ class Carousel {
 
   mounted() {
     this.setupCarousel();
+    this.setInitialState();
+  }
+
+  setInitialState() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const videoName = urlParams.get('video');
+    if (videoName) {
+        const videoIndex = this.carouselData.findIndex(item => item.name === videoName);
+        if (videoIndex !== -1) {
+            // We want the selected video to be in the center (second position)
+            // Let's rotate the array until the desired video is at the second position
+            while (this.carouselData[1].name !== videoName) {
+                this.next();
+            }
+        }
+    }
   }
 
   setupCarousel() {
