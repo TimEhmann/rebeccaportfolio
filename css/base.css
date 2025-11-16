@@ -31,7 +31,24 @@ header {
     top: 0;
     left: 0;
     z-index: 1000;
-    background-color: var(--background-color);
+    background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent background */
+    backdrop-filter: blur(10px); /* Blur effect */
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; /* Extend below the header */
+    left: 0;
+    width: 100%;
+    height: 30px; /* Height of the gradient transition */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    mask-image: linear-gradient(to bottom, black, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none; /* Don't interfere with clicking */
 }
 
 .logo {
