@@ -7,9 +7,8 @@
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/about.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <!-- Font for the signature -->
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <!-- Font for the signature & handwritten notes -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
      <header>
@@ -22,58 +21,64 @@
     </header>
 
     <main id="about-main">
-        <div class="id-card-container">
-            <div class="id-card">
-                <!-- Stickers overlay - positioned relative to entire ID card -->
-                <div class="id-stickers">
-                    <img src="images/about/sticker.png" alt="Decorative stickers">
-                </div>
-                <!-- Signature overlay -->
-                <div class="id-signature-overlay">
-                    <img src="images/about/signature.png" alt="Rebecca's signature">
-                </div>
-                <div class="id-header">
-                    <span>IDENTITY CARD</span>
-                    <img src="images/logo.png" alt="RFP Logo" class="id-logo">
-                </div>
-                <div class="id-body">
-                    <div class="id-photo">
-                        <img src="images/about/rebecca-art.jpg" alt="Illustration of Rebecca">
-                    </div>
-                    <div class="id-details">
-                        <div class="id-name">
-                            <p>Rebecca</p>
-                            <p>Friedl Padilla</p>
-                        </div>
-                        <div class="id-field">
-                            <label>D.O.B</label>
-                            <span>31.01.2004</span>
-                        </div>
-                        <div class="id-field no-border">
-                            <label>OCCUPATION</label>
-                            <span>Media Design Student</span>
-                        </div>
-                        <div class="id-field">
-                            <label>SINCE</label>
-                            <span>2023</span>
-                        </div>
-                        <div class="id-field signature-field">
-                            <label>SIGNATURE</label>
-                            <span></span>
-                        </div>
-                    </div>
-                </div>
+        
+        <!-- INTRO SECTION -->
+        <section class="intro-section">
+            <div class="avatar-container">
+                <img src="images/about/rebecca-art.jpg" alt="Rebecca Avatar" class="avatar">
             </div>
-            <a href="files/cv.pdf" target="_blank" class="cv-button">Show CV</a>
+            <div class="speech-bubble">
+                <h2>Hey, I'm Rebecca</h2>
+                <p>Since 2023, I've been studying Media Design at the RWU in Weingarten. My studies cover a broad spectrum from coding to photography, but my true passion lies in the disciplines that allow me to bring ideas to life: <strong>Motion Design, 3D Visualization, and Graphic Design.</strong></p>
+                <p>Motion Design excites me because it allows me to tell stories through animation and movement. In 3D Visualization, I enjoy giving objects the necessary depth and texture to make them feel more authentic and real while Graphic Design gives me the tools to communicate ideas with clarity.</p>
+                <p>This portfolio serves as a space where I document my latest projects and my journey as a designer. I warmly invite you to take a look at my work!</p>
+                <p class="signature">Enjoy! Bye :)</p>
+            </div>
+        </section>
+
+        <!-- TITLE TEXT -->
+        <div class="whoopsie-text">
+            <h2>WHOOOPSIE</h2>
+            <h3>some things fell out of my bag</h3>
         </div>
 
+        <!-- THE SPILL CONTAINER -->
+        <section class="spill-container">
+            
+            <!-- 1. The Bag -->
+            <div class="spill-item item-bag">
+                <img src="images/about/tasche.png" alt="Bag">
+            </div>
 
-        <div class="about-text">
-            <p>Hey, I'm Rebecca. Since 2023, I've been studying Media Design at the RWU in Weingarten. My studies cover a broad spectrum from coding to photography, but my true passion lies in the disciplines that allow me to bring ideas to life: Motion Design, 3D Visualization, and Graphic Design.</p>
-            <p>Motion Design excites me because it allows me to tell stories through animation and movement. In 3D Visualization, I enjoy giving objects the necessary depth and texture to make them feel more authentic and real while Graphic Design gives me the tools to communicate ideas with clarity.</p>
-            <p>This portfolio serves as a space where I document my latest projects and my journey as a designer. I warmly invite you to take a look at my work!</p>
-            <p>Enjoy! Bye :)</p>
-        </div>
+            <!-- 2. CV Cluster -->
+            <a href="files/cv.pdf" target="_blank" class="spill-item item-cv-group">
+                <img src="images/about/CVbild.png" alt="CV Preview" class="cv-img">
+                <img src="images/about/clicktoseecv.png" alt="Click Hint" class="click-hint-img">
+            </a>
+
+            <!-- 3. Software Grid -->
+            <div class="spill-item item-softwares">
+                <img src="images/about/softwares.png" alt="Software Skills">
+            </div>
+
+            <!-- 4. Movie List & Ribbon -->
+            <div class="spill-item item-movies">
+                <img src="images/about/movielist.png" alt="Top Movies">
+                <!-- Ribbon is absolute inside this item for easier grouping -->
+                <img src="images/about/schleifensticker.png" alt="Ribbon" class="ribbon-decor">
+            </div>
+
+            <!-- 5. Camera & Cake -->
+            <div class="spill-item item-camera">
+                <img src="images/about/kamera.png" alt="Camera">
+                <img src="images/about/kuchensticker.png" alt="Cake" class="cake-decor">
+            </div>
+
+            <!-- 6. ID CARD -->
+            <div class="spill-item item-id-card">
+                <img src="images/about/idcard.png" alt="Identity Card">
+            </div>
+        </section>
     </main>
 </body>
 </html>

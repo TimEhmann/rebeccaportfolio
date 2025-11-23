@@ -1,228 +1,250 @@
-/* --- About Page Styles --- */
-#about-main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-    padding: 8rem 4rem 4rem; /* Increased top padding to move content below the header */
-    background: #FFFFFF;
-    flex-direction: row;
-    width: 100%; /* Ensure it takes full width */
-}
+/* =========================================
+   CONFIGURATION ZONE - ADJUST POSITIONS HERE
+   ========================================= */
 
-.id-card-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-    flex-basis: 50%; /* Match flex-basis of about-text */
-    max-width: 600px; /* Match max-width of about-text */
-}
+/* 
+   --x: Horizontal center (0% left, 100% right)
+   --y: Vertical center (0% top, 100% bottom)
+   --w: Width size relative to container
+   --r: Rotation angle
+*/
 
-.id-card {
-    flex-basis: 50%;
-    width: 100%;
-    max-width: 580px;
-    max-width: 90vw;
-    background: #f0eff2;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-    overflow: hidden;
-    position: relative;
-}
-
-.id-header {
-    background-color: var(--light-purple);
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 900;
-    font-size: 1.1rem;
-    letter-spacing: 2px;
-}
-
-.id-header .id-logo {
-    height: 30px;
-    filter: invert(20%);
-}
-
-.id-body {
-    display: flex;
-    padding: 1.5rem;
-    gap: 1.5rem;
-    position: relative;
-}
-
-.id-photo {
-    position: relative;
-    width: 200px;
-    height: 260px;
-}
-
-.id-photo img {
-    width: 200px;
-    height: 260px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.id-details {
-    flex-grow: 1;
-    position: relative;
-}
-
-.id-details::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 250px;
-    height: 250px;
-    background-image: url('../images/logo.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    opacity: 0.13;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.id-details > * {
-    position: relative;
-    z-index: 1;
-}
-
-.id-name {
-    margin-bottom: 1.0rem;
-    border-bottom: 1px dashed #000;
-}
-
-.id-name p {
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.1;
-    font-family: 'Nunito Sans', sans-serif;
-}
-
-.id-field {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 0.2rem;
-    padding-bottom: 0.3rem;
-}
-
-.id-field:not(:last-child):not(.no-border) {
-    margin-bottom: 0.7rem;
-    border-bottom: 1px dashed #000;
-}
-
-.id-field label {
-    font-size: 0.7rem;
-    color: #000;
-    margin-bottom: 0;
-}
-
-.id-field span {
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-align: right;
-    font-family: 'Nunito Sans', sans-serif;
-}
-
-/* Special styling for signature field */
-.id-field.signature-field {
-    display: block;
-    position: relative;
-    margin-top: 1.2rem;
-    border-bottom: none;
-    height: 65px; /* Fixed height to create space */
-}
-
-.id-field.signature-field label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 2;
-}
-
-.id-field.signature-field::after {
-    content: '';
-    position: absolute;
-    bottom: 2px;
-    left: 80px;
-    right: 0;
-    height: 1px;
-    background-color: #000;
-    z-index: 1;
-}
-
-/* Stickers overlay */
-.id-stickers {
-    position: absolute;
-    left: 0.5%;
-    top: 5.7%;
-    bottom: 3%;
-    pointer-events: none; /* Don't interfere with other interactions */
-    z-index: 10; /* Above other content */
-}
-
-.id-stickers img {
-    height: 100%; /* Fill the calculated height */
-    width: auto; /* Maintain aspect ratio */
-    object-fit: contain;
-}
-
-/* Signature overlay */
-.id-signature-overlay {
-    position: absolute;
-    right: 10%;
-    bottom: 2.5rem;
-    pointer-events: none;
+/* 1. The Bag (Left side) */
+.item-bag {
+    --x: 5%;    /* Push further left/right */
+    --y: 35%;   /* Push up/down */
+    --w: 52%;   /* Size */
+    --r: 20deg;  /* Rotation */
     z-index: 10;
 }
 
-.id-signature-overlay img {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
+/* 2. The CV (Top Middle) */
+.item-cv-group {
+    --x: 55%;
+    --y: 30%;
+    --w: 28%;
+    --r: 3deg;
+    z-index: 20;
 }
 
-.about-text {
-    flex-basis: 50%;
-    max-width: 600px;
-    font-size: 1rem;
-    line-height: 1.7;
+/* 3. The ID Card (Center) */
+.item-id-card {
+    --x: 65%;
+    --y: 55%;
+    --w: 40%;
+    --r: -8deg;
+    z-index: 30;
+}
+
+/* 4. Softwares (Left Bottom) */
+.item-softwares {
+    --x: 23%;
+    --y: 75%;
+    --w: 35%;
+    --r: -3deg;
+    z-index: 20;
+}
+
+/* 5. Movie List (Right Side) */
+.item-movies {
+    --x: 65%;
+    --y: 103%;
+    --w: 27%;
+    --r: 2deg;
+    z-index: 25;
+}
+
+/* 6. Camera (Bottom Center) */
+.item-camera {
+    --x: 35%;
+    --y: 113%;
+    --w: 35%;
+    --r: 10deg;
+    z-index: 40;
+}
+
+/* =========================================
+   END CONFIGURATION
+   ========================================= */
+
+
+/* --- Main Layout --- */
+#about-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 8rem;
+    overflow-x: hidden;
+    background-color: #fff;
+    padding-bottom: 4rem;
+}
+
+/* --- Intro Section (Avatar + Bubble) --- */
+.intro-section {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Aligns center of avatar with center of bubble */
+    gap: 3rem;
+    max-width: 1000px;
+    width: 90%;
+    margin-bottom: 3rem;
+}
+
+.avatar-container img.avatar {
+    width: 250px;
+    height: auto;
+    display: block;
+    border-radius: 10px; /* Optional rounded corners */
+}
+
+.speech-bubble {
+    background-color: #f0eff2;
+    padding-top: 4rem;
+    padding-left: 4rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+    border-radius: 125px;
+    position: relative;
+    flex: 1;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.05);
+}
+
+/* THE BUBBLE TAIL (Pointer) */
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    /* Position at 75% height */
+    top: 25%; 
+    left: -30px; /* Stick out to the left */
+    
+    /* Make a triangle pointing left */
+    width: 0; 
+    height: 0; 
+    border-top: 30px solid transparent;
+    border-bottom: 30px solid transparent;
+    border-right: 40px solid #f0eff2; /* The color of the bubble */
+}
+
+/* Typography Fixes */
+.speech-bubble h2 {
+    color: #B4A6E8;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900; /* Bolder */
+    font-size: 2.2rem;
+    margin-bottom: 0.2rem; /* Reduced gap */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.speech-bubble p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
     color: #333;
-    align-self: center;
-    transform: translateY(-2.3rem);
 }
 
-.about-text p {
-    margin-bottom: 1.5rem;
+/* Ensure the first paragraph is close to the header */
+.speech-bubble h2 + p {
+    margin-top: 0; 
 }
 
-.about-text p:last-child {
-    margin-bottom: 0;
+.speech-bubble .signature {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    color: #000;
 }
 
-.cv-button {
-    display: inline-block;
-    background-color: var(--light-purple);
-    color: var(--dark-text);
-    padding: 0.8rem 1.6rem;
-    border-radius: 8px;
-    text-decoration: none;
+/* --- Whoopsie Title --- */
+.whoopsie-text {
+    width: 100%;
+    max-width: 1200px;
+    padding-left: 5%;
+    margin-bottom: -3%; /* Pull closer to the bag */
+    position: relative;
+    z-index: 5;
+}
+
+.whoopsie-text h2 {
+    color: #B4A6E8;
+    font-weight: 900;
+    font-size: 3.5rem;
+    margin: 0;
+    line-height: 1;
+}
+
+.whoopsie-text h3 {
+    font-size: 1.8rem;
     font-weight: 700;
-    font-size: 1rem;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 0;
+    color: #000;
 }
 
-.cv-button:hover {
-    background-color: #d9d1f3; /* A slightly darker shade of light-purple */
-    transform: translateY(-2px);
+/* --- The Spill Container --- */
+.spill-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    /* Maintain a specific aspect ratio so items don't drift apart */
+    aspect-ratio: 16 / 12; 
+    margin: 0 auto;
+}
+
+/* 
+   Generic Item Class 
+   This handles the math for centering based on the variables 
+*/
+.spill-item {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    transform: translate(-50%, -50%) rotate(var(--r));
+    transform-origin: center center;
+}
+
+.spill-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Special styling for grouped items */
+
+/* CV Group */
+.click-hint-img {
+    position: absolute;
+    top: 20%;
+    right: -30%;
+    width: 30% !important;
+}
+
+.cv-img {
+    border: 1px solid #929292;
+}
+
+.item-cv-group:hover .cv-img {
+    transform: scale(1.05);
+    transition: transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Ribbon on Movies */
+.ribbon-decor {
+    position: absolute;
+    top: 40%;
+    right: -25%;
+    width: 40% !important;
+    rotate: -15deg;
+}
+
+/* Cake on Camera */
+.cake-decor {
+    position: absolute;
+    top: 35%;
+    left: -20%;
+    width: 35% !important;
+    transform: rotate(-10deg);
 }
