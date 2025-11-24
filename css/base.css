@@ -120,3 +120,24 @@ main {
     flex-direction: column;
     padding: 6rem 2rem 2rem;
 }
+
+/* --- Footer --- */
+footer {
+    padding: 1rem;
+    margin-top: auto;
+    width: 100%;
+    background-color: transparent;
+}
+
+footer a {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
