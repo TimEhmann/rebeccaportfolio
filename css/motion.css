@@ -21,7 +21,7 @@
 .carousel {
   --carousel-height: 500px;
   --carousel-width: 1000px; /* Adjusted width for 3 items */
-  --carousel-item-width: 350px; /* Base item width */
+  --carousel-item-width: min(350px, 62.5%);
   width: 100%;
   position: relative;
 }

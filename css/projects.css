@@ -11,18 +11,18 @@
 .ux-ui-container {
     display: flex;
     width: 100%;
-    margin-top: 6rem; /* Reduced from 8rem */
+    margin-top: max(6rem, calc(var(--header-height) + 1rem));
 }
 
 .ux-ui-text-column {
     position: fixed;
     left: 7%;
     width: 28%;
-    top: 6rem; /* Position from top instead of using height calc */
+    top: max(6rem, calc(var(--header-height) + 1rem));
     z-index: 50;
 }
 
-.project-info h2 {
+.project-info :is(h1, h2) {
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
@@ -139,4 +139,45 @@
     box-shadow: none; /* Override default image shadow */
     border-radius: 0.75rem; /* Changed from 50% to give the image small rounded corners */
     object-fit: cover; /* Ensures the image fills the container without distortion */
+}
+
+.portfolio-case-study {
+    --project-top: max(6rem, calc(var(--header-height) + 1rem));
+    display: grid;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 54fr);
+    align-items: start;
+    gap: 3vw;
+    padding: var(--project-top) var(--portfolio-gutter) 2rem;
+}
+
+.portfolio-case-study .project-info {
+    position: sticky;
+    top: var(--project-top);
+    max-height: calc(100dvh - var(--project-top) - 1rem);
+    overflow-y: auto;
+}
+
+.portfolio-case-study .description p + p {
+    margin-top: 0.75rem;
+}
+
+.portfolio-case-study .media-content {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .portfolio-case-study {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .portfolio-case-study .project-info {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .portfolio-case-study .media-content {
+        padding-top: 0;
+    }
 }

@@ -1,0 +1,9 @@
+.graphic-design {
+    color: #000;
+}
+
+.portfolio-project-index .project-placeholder .die-4-u-cover {
+    width: 105.75%;
+    height: 105.75%;
+    flex-shrink: 0;
+}

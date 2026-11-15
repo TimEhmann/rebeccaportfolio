@@ -1,7 +1,7 @@
 /* --- Work Page Styles --- */
 #work-main {
     justify-content: flex-start;
-    padding-top: 5rem;
+    padding-top: max(5rem, calc(var(--header-height) + 1rem));
     align-items: flex-start;
 }
 
@@ -126,7 +126,7 @@
 .project-placeholder {
     flex: 1; /* Allow the item to grow and fill available space */
     aspect-ratio: 1 / 1; /* Maintain a 1:1 square ratio */
-    min-width: 350px; /* Set a minimum width before wrapping */
+    min-width: min(350px, 100%);
     background-color: #f0f0f0;
     border-radius: 15px;
     display: flex;
@@ -155,7 +155,19 @@
 }
 
 #project-sewing-box img {
-    object-position: 20% 50%; /* Shifts the center point left (X-axis) */
+    position: absolute;
+    top: -24.08%;
+    left: -30.4%;
+    width: 218.27%;
+    height: 141.67%;
+    object-fit: fill;
+}
+
+#project-midnight-prowl img {
+    align-self: flex-start;
+    flex-shrink: 0;
+    width: 165%;
+    height: 107.15%;
 }
 
 .project-placeholder .project-overlay {
@@ -194,4 +206,58 @@
 .project-placeholder.placeholder-only:hover {
     transform: none;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+#work-main.portfolio-project-index {
+    padding: clamp(5.25rem, 7.29vw, 8.75rem) var(--portfolio-gutter) var(--portfolio-gutter);
+}
+
+#work-main.portfolio-project-index h1 {
+    padding: 0;
+    margin: 0 0 clamp(2rem, 4.3vw, 5.16rem);
+    font-size: clamp(2rem, 6.667vw, 8rem);
+    line-height: 1.28;
+    color: #000;
+}
+
+#work-main.portfolio-project-index h1 .fancy-letter {
+    font-size: 1em;
+}
+
+.portfolio-project-index .project-selection-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4.375vw 5.208vw;
+    margin: 0;
+    padding: 0;
+}
+
+.portfolio-project-index .project-placeholder {
+    min-width: 0;
+    border-radius: clamp(0.625rem, 1.302vw, 1.563rem);
+    box-shadow: none;
+}
+
+.portfolio-project-index .project-placeholder.placeholder-only {
+    background: #d9d9d9;
+    box-shadow: none;
+}
+
+.portfolio-project-index .project-overlay {
+    padding: 1rem;
+    text-align: center;
+}
+
+.portfolio-project-index .project-placeholder:focus-visible .project-overlay {
+    opacity: 1;
+}
+
+@media (max-width: 480px) {
+    .portfolio-project-index .project-selection-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-project-index .project-placeholder.placeholder-only {
+        display: none;
+    }
 }
